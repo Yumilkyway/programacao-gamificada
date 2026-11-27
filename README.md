@@ -138,19 +138,6 @@ npm run lint       # confere o padrão do código
 
 A cada envio ao GitHub, o workflow [`.github/workflows/backend.yml`](.github/workflows/backend.yml) roda o lint, o build e os testes automaticamente.
 
-## Telas
-
-| Login | Missão | Exercício |
-|---|---|---|
-| ![Login](docs/telas/01-login.png) | ![Missão](docs/telas/04-missao.png) | ![Exercício](docs/telas/12-exercicio.png) |
-
-| Resposta errada | Ganhou XP | Missão desbloqueada |
-|---|---|---|
-| ![Resposta errada](docs/telas/13-resposta-errada.png) | ![XP](docs/telas/06-xp.png) | ![Desbloqueio](docs/telas/07-desbloqueio.png) |
-
-| No celular | Teoria antes da prática | Modo demonstração |
-|---|---|---|
-| ![Celular](docs/telas/09-celular.png) | ![Teoria](docs/telas/11-teoria-primeiro.png) | ![Demonstração](docs/telas/10-modo-demonstracao.png) |
 
 ## Próximos passos
 
