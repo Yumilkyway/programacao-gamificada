@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+/* Cores do tema. Viram classes do Tailwind: bg-primaria, text-xp, border-borda... */
+@theme {
+  --color-fundo: #f4f6fb;
+  --color-texto: #1d2433;
+  --color-suave: #5f6b7f;
+  --color-borda: #dfe4ee;
+  --color-primaria: #5b4bdb;
+  --color-primaria-escura: #4535c4;
+  --color-primaria-clara: #f5f3ff;
+  --color-ok: #1f9d55;
+  --color-ok-fundo: #e8f7ee;
+  --color-erro: #d64545;
+  --color-erro-fundo: #fdecec;
+  --color-xp: #f5a623;
+  --color-xp-texto: #a86b00;
+  --color-codigo: #1e2230;
+  --color-codigo-texto: #e6e9f2;
+
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --animate-surgir: surgir 0.3s ease;
+  --animate-pulo: pulo 0.6s ease;
+  @keyframes surgir {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  @keyframes pulo {
+    0% { transform: scale(0.5); }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+}
+
+/* Peças que se repetem em várias telas (T1.5: layout base). */
+@layer components {
+  .cartao { @apply mb-4 rounded-xl border border-borda bg-white p-5; }
+  .botao { @apply inline-block cursor-pointer rounded-lg bg-primaria px-4 py-2.5 text-center font-semibold text-white no-underline hover:bg-primaria-escura disabled:cursor-not-allowed disabled:opacity-60; }
+  .botao-sec { @apply bg-transparent text-primaria ring-1 ring-primaria ring-inset hover:bg-primaria-clara; }
+  .botao-perigo { @apply bg-erro hover:bg-red-700; }
+  .codigo { @apply my-1 overflow-x-auto rounded-lg bg-codigo px-3 py-2 font-mono text-sm whitespace-pre-wrap text-codigo-texto; }
+  .campo { @apply rounded-lg border border-borda px-3 py-2.5 text-base font-normal outline-primaria; }
+}
+
+@layer base {
+  body { @apply bg-fundo text-texto antialiased; }
+  a { @apply text-primaria; }
+}

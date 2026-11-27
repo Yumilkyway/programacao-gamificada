@@ -1,0 +1,134 @@
+// Modelo do banco de dados - primeira versão (escopo da Atividade 3.1)
+// Segue o diagrama ER feito no draw.io. PostgreSQL + Prisma.
+// Fica em database/schema.prisma; as migrações ficam em database/migrations (T1.3).
+// Para criar as tabelas, dentro da pasta backend:
+//   npx prisma migrate deploy   (o prisma.config.ts do backend aponta para este arquivo)
+
+generator client {
+  // Prisma 7: o código do Prisma é gerado dentro do backend (src/generated/prisma).
+  // Rodar "npx prisma generate" dentro da pasta backend sempre que mudar este arquivo.
+  provider            = "prisma-client"
+  output              = "../backend/src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+  // No Prisma 7 o endereço do banco (DATABASE_URL) fica no prisma.config.ts, não aqui.
+}
+
+// ---------- Pessoas ----------
+
+model Usuario {
+  usuarioID    Int      @id @default(autoincrement())
+  nome         String
+  email        String   @unique              // não pode haver duas contas com o mesmo email
+  senhaHash    String                        // senha criptografada com Argon2 (T1.4, RNF11)
+  xpTotal      Int      @default(0)          // o nível é calculado a partir daqui (T3.2)
+  dataCriacao  DateTime @default(now())
+  aceiteTermos DateTime                      // quando aceitou o aviso de uso (LGPD, T1.8)
+
+  submissoes Submissao[]
+  concluidos ExercicioConcluido[]
+}
+
+// ---------- Conteúdo ----------
+
+model Trilha {
+  trilhaID  Int     @id @default(autoincrement())
+  nome      String
+  descricao String?
+  ordem     Int
+
+  missoes Missao[]
+  teorias ConteudoTeorico[]
+}
+
+model ConteudoTeorico {
+  conteudoTeoricoID Int    @id @default(autoincrement())
+  trilhaID          Int                     // FK → Trilha
+  titulo            String
+  texto             String
+  ordem             Int
+
+  trilha Trilha @relation(fields: [trilhaID], references: [trilhaID])
+}
+
+model Missao {
+  missaoID          Int    @id @default(autoincrement())
+  trilhaID          Int                     // FK → Trilha
+  nome              String
+  ordem             Int
+  aproveitamentoMin Int    @default(70)     // % mínima para liberar as próximas (T3.3)
+
+  trilha     Trilha      @relation(fields: [trilhaID], references: [trilhaID])
+  exercicios Exercicio[]
+
+  // as duas setas da MissaoPreRequisito
+  bloqueadaPor MissaoPreRequisito[] @relation("Bloqueada")
+  liberaOutras MissaoPreRequisito[] @relation("PreRequisito")
+}
+
+model MissaoPreRequisito {
+  missaoID       Int   // FK → Missao (a missão trancada)
+  prerequisitoID Int   // FK → Missao (a missão que precisa ser feita antes)
+
+  missao       Missao @relation("Bloqueada", fields: [missaoID], references: [missaoID])
+  prerequisito Missao @relation("PreRequisito", fields: [prerequisitoID], references: [missaoID])
+
+  @@id([missaoID, prerequisitoID])          // PK composta: o par não se repete
+}
+
+model Exercicio {
+  exercicioID  Int    @id @default(autoincrement())
+  missaoID     Int                          // FK → Missao
+  titulo       String
+  enunciado    String
+  dificuldade  String                       // "facil", "medio" ou "dificil"
+  xpRecompensa Int                          // quanto XP o exercício vale
+  ordem        Int
+
+  missao       Missao               @relation(fields: [missaoID], references: [missaoID])
+  casosTeste   CasoTeste[]
+  submissoes   Submissao[]
+  concluidoPor ExercicioConcluido[]
+}
+
+model CasoTeste {
+  casoTesteID   Int     @id @default(autoincrement())
+  exercicioID   Int                         // FK → Exercicio
+  entrada       String                      // o que o Judge0 "digita" para o programa
+  saidaEsperada String                      // o que o programa tem que mostrar
+  oculto        Boolean @default(false)     // true = a aluna não vê este caso
+
+  exercicio Exercicio @relation(fields: [exercicioID], references: [exercicioID])
+}
+
+// ---------- Prática e progresso ----------
+
+model Submissao {
+  submissaoID    Int      @id @default(autoincrement())
+  exercicioID    Int                        // FK → Exercicio
+  usuarioID      Int                        // FK → Usuario
+  codigo         String                     // o código enviado
+  resultado      String                     // "aceito", "resposta_incorreta", "erro_sintaxe", "tempo_excedido"...
+  casosAprovados Int      @default(0)
+  totalCasos     Int      @default(0)
+  dataEnvio      DateTime @default(now())
+
+  exercicio Exercicio @relation(fields: [exercicioID], references: [exercicioID])
+  usuario   Usuario   @relation(fields: [usuarioID], references: [usuarioID])
+}
+
+model ExercicioConcluido {
+  usuarioID     Int                         // PK + FK → Usuario
+  exercicioID   Int                         // PK + FK → Exercicio
+  xpGanho       Int
+  dataConclusao DateTime @default(now())
+
+  usuario   Usuario   @relation(fields: [usuarioID], references: [usuarioID])
+  exercicio Exercicio @relation(fields: [exercicioID], references: [exercicioID])
+
+  @@id([usuarioID, exercicioID])            // PK composta: o mesmo exercício não dá XP duas vezes (T3.6)
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Programação Gamificada",
+  "short_name": "Prog Gamificada",
+  "description": "Aprenda programação em Python com missões, XP e níveis.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#5b4bdb",
+  "icons": [
+    { "src": "/icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

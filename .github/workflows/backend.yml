@@ -1,0 +1,47 @@
+# GitHub Actions (Atividade 2.3): roda o lint e os testes do back-end a cada envio ao GitHub.
+name: Back-end
+
+on:
+  push:
+    paths: ['backend/**', 'database/**', '.github/workflows/backend.yml']
+  pull_request:
+    paths: ['backend/**', 'database/**', '.github/workflows/backend.yml']
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: gamificada
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ['6379:6379']
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/gamificada
+      JWT_SECRET: segredo-so-para-os-testes-do-github-actions
+      REDIS_HOST: localhost
+      REDIS_PORT: 6379
+      JUDGE0_URL: http://localhost:2358
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test
+      - run: npm run db:migrate
+      - run: npm run test:e2e

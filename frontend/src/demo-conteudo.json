@@ -1,0 +1,429 @@
+{
+  "trilhas": [
+    {
+      "nome": "Variáveis, entrada e saída",
+      "descricao": "Guardar valores, ler o que a pessoa digita e mostrar resultados na tela.",
+      "teorias": [
+        {
+          "titulo": "Mostrando coisas na tela com print",
+          "texto": "O comando print mostra um texto na tela.\n\nprint(\"Olá!\")\n\nTudo que está entre aspas aparece exatamente como foi escrito."
+        },
+        {
+          "titulo": "Variáveis e input",
+          "texto": "Uma variável é uma caixinha com nome que guarda um valor.\n\nnome = input()\nprint(\"Oi,\", nome)\n\ninput() lê uma linha digitada e devolve sempre um TEXTO. Para fazer contas, converta: idade = int(input()) para números inteiros ou float(input()) para números com vírgula."
+        }
+      ],
+      "missoes": [
+        {
+          "chave": "m1",
+          "nome": "Primeiros passos",
+          "preRequisitos": [],
+          "exercicios": [
+            {
+              "titulo": "Olá, mundo",
+              "dificuldade": "facil",
+              "enunciado": "Escreva um programa que mostre na tela exatamente:\n\nOlá, mundo!",
+              "casosTeste": [
+                {
+                  "entrada": "",
+                  "saidaEsperada": "Olá, mundo!",
+                  "oculto": false
+                }
+              ]
+            },
+            {
+              "titulo": "Cumprimento",
+              "dificuldade": "facil",
+              "enunciado": "Leia um nome e mostre \"Olá, <nome>!\".\n\nExemplo: se a entrada for Ana, a saída deve ser:\nOlá, Ana!",
+              "casosTeste": [
+                {
+                  "entrada": "Ana",
+                  "saidaEsperada": "Olá, Ana!",
+                  "oculto": false
+                },
+                {
+                  "entrada": "João",
+                  "saidaEsperada": "Olá, João!",
+                  "oculto": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "chave": "m2",
+          "nome": "Fazendo contas",
+          "preRequisitos": [
+            "m1"
+          ],
+          "exercicios": [
+            {
+              "titulo": "Soma de dois números",
+              "dificuldade": "facil",
+              "enunciado": "Leia dois números inteiros, um em cada linha, e mostre a soma deles.",
+              "casosTeste": [
+                {
+                  "entrada": "2\n3",
+                  "saidaEsperada": "5",
+                  "oculto": false
+                },
+                {
+                  "entrada": "10\n-4",
+                  "saidaEsperada": "6",
+                  "oculto": false
+                },
+                {
+                  "entrada": "0\n0",
+                  "saidaEsperada": "0",
+                  "oculto": true
+                }
+              ]
+            },
+            {
+              "titulo": "Idade em dias",
+              "dificuldade": "medio",
+              "enunciado": "Leia a idade de uma pessoa em anos (número inteiro) e mostre quantos dias ela já viveu, considerando que todo ano tem 365 dias.",
+              "casosTeste": [
+                {
+                  "entrada": "1",
+                  "saidaEsperada": "365",
+                  "oculto": false
+                },
+                {
+                  "entrada": "18",
+                  "saidaEsperada": "6570",
+                  "oculto": false
+                },
+                {
+                  "entrada": "0",
+                  "saidaEsperada": "0",
+                  "oculto": true
+                }
+              ]
+            },
+            {
+              "titulo": "Média de três notas",
+              "dificuldade": "medio",
+              "enunciado": "Leia três notas (podem ter casas decimais), uma por linha, e mostre a média com uma casa decimal.\n\nDica: print(f\"{media:.1f}\")",
+              "casosTeste": [
+                {
+                  "entrada": "7\n8\n9",
+                  "saidaEsperada": "8.0",
+                  "oculto": false
+                },
+                {
+                  "entrada": "5.5\n6\n7",
+                  "saidaEsperada": "6.2",
+                  "oculto": false
+                },
+                {
+                  "entrada": "10\n10\n9",
+                  "saidaEsperada": "9.7",
+                  "oculto": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Condicionais",
+      "descricao": "Fazer o programa tomar decisões com if, elif e else.",
+      "teorias": [
+        {
+          "titulo": "if e else",
+          "texto": "Com o if o programa só executa um bloco quando a condição é verdadeira.\n\nidade = int(input())\nif idade >= 18:\n    print(\"maior de idade\")\nelse:\n    print(\"menor de idade\")\n\nRepare nos dois-pontos (:) e nos 4 espaços no começo das linhas de dentro."
+        },
+        {
+          "titulo": "Várias condições com elif",
+          "texto": "Quando existem mais de dois caminhos, use elif (\"senão, se\").\n\nif nota >= 7:\n    print(\"Aprovado\")\nelif nota >= 5:\n    print(\"Recuperação\")\nelse:\n    print(\"Reprovado\")\n\nO resto da divisão (%) ajuda a saber se um número é par: n % 2 == 0."
+        }
+      ],
+      "missoes": [
+        {
+          "chave": "m3",
+          "nome": "Decisões simples",
+          "preRequisitos": [
+            "m2"
+          ],
+          "exercicios": [
+            {
+              "titulo": "Par ou ímpar",
+              "dificuldade": "facil",
+              "enunciado": "Leia um número inteiro e mostre par se ele for par ou impar se ele for ímpar (sem acento).",
+              "casosTeste": [
+                {
+                  "entrada": "4",
+                  "saidaEsperada": "par",
+                  "oculto": false
+                },
+                {
+                  "entrada": "7",
+                  "saidaEsperada": "impar",
+                  "oculto": false
+                },
+                {
+                  "entrada": "0",
+                  "saidaEsperada": "par",
+                  "oculto": true
+                }
+              ]
+            },
+            {
+              "titulo": "O maior de dois",
+              "dificuldade": "facil",
+              "enunciado": "Leia dois números inteiros, um em cada linha, e mostre o maior deles. Se forem iguais, mostre o próprio número.",
+              "casosTeste": [
+                {
+                  "entrada": "3\n9",
+                  "saidaEsperada": "9",
+                  "oculto": false
+                },
+                {
+                  "entrada": "12\n5",
+                  "saidaEsperada": "12",
+                  "oculto": false
+                },
+                {
+                  "entrada": "4\n4",
+                  "saidaEsperada": "4",
+                  "oculto": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "chave": "m4",
+          "nome": "Várias condições",
+          "preRequisitos": [
+            "m3"
+          ],
+          "exercicios": [
+            {
+              "titulo": "Situação do aluno",
+              "dificuldade": "medio",
+              "enunciado": "Leia uma nota (pode ter casas decimais) e mostre:\n- Aprovado, se a nota for 7 ou mais;\n- Recuperação, se for 5 ou mais e menor que 7;\n- Reprovado, se for menor que 5.",
+              "casosTeste": [
+                {
+                  "entrada": "8.5",
+                  "saidaEsperada": "Aprovado",
+                  "oculto": false
+                },
+                {
+                  "entrada": "5",
+                  "saidaEsperada": "Recuperação",
+                  "oculto": false
+                },
+                {
+                  "entrada": "4.9",
+                  "saidaEsperada": "Reprovado",
+                  "oculto": false
+                },
+                {
+                  "entrada": "7",
+                  "saidaEsperada": "Aprovado",
+                  "oculto": true
+                }
+              ]
+            },
+            {
+              "titulo": "Positivo, negativo ou zero",
+              "dificuldade": "facil",
+              "enunciado": "Leia um número inteiro e mostre positivo, negativo ou zero.",
+              "casosTeste": [
+                {
+                  "entrada": "5",
+                  "saidaEsperada": "positivo",
+                  "oculto": false
+                },
+                {
+                  "entrada": "-3",
+                  "saidaEsperada": "negativo",
+                  "oculto": false
+                },
+                {
+                  "entrada": "0",
+                  "saidaEsperada": "zero",
+                  "oculto": true
+                }
+              ]
+            },
+            {
+              "titulo": "Ano bissexto",
+              "dificuldade": "dificil",
+              "enunciado": "Leia um ano e mostre Sim se ele for bissexto ou Não se não for.\n\nUm ano é bissexto se for divisível por 4, exceto os divisíveis por 100, que só são bissextos se também forem divisíveis por 400.",
+              "casosTeste": [
+                {
+                  "entrada": "2024",
+                  "saidaEsperada": "Sim",
+                  "oculto": false
+                },
+                {
+                  "entrada": "2023",
+                  "saidaEsperada": "Não",
+                  "oculto": false
+                },
+                {
+                  "entrada": "1900",
+                  "saidaEsperada": "Não",
+                  "oculto": true
+                },
+                {
+                  "entrada": "2000",
+                  "saidaEsperada": "Sim",
+                  "oculto": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Laços de repetição",
+      "descricao": "Repetir comandos com for e while.",
+      "teorias": [
+        {
+          "titulo": "Repetindo com for",
+          "texto": "O for repete um bloco para cada valor de uma sequência.\n\nfor i in range(1, 4):\n    print(i)\n\nMostra 1, 2 e 3. Atenção: range(1, 4) vai até 3, o último número não entra."
+        },
+        {
+          "titulo": "Acumuladores e while",
+          "texto": "Um acumulador é uma variável que vai somando a cada volta do laço.\n\nsoma = 0\nfor i in range(1, 6):\n    soma = soma + i\nprint(soma)\n\nO while repete enquanto a condição for verdadeira:\n\nn = int(input())\nwhile n != 0:\n    n = int(input())\n\nCuidado: se a condição nunca ficar falsa, o laço não termina."
+        }
+      ],
+      "missoes": [
+        {
+          "chave": "m5",
+          "nome": "Repetindo com for",
+          "preRequisitos": [
+            "m4"
+          ],
+          "exercicios": [
+            {
+              "titulo": "Contagem até N",
+              "dificuldade": "facil",
+              "enunciado": "Leia um número inteiro N e mostre os números de 1 até N, um por linha.",
+              "casosTeste": [
+                {
+                  "entrada": "3",
+                  "saidaEsperada": "1\n2\n3",
+                  "oculto": false
+                },
+                {
+                  "entrada": "1",
+                  "saidaEsperada": "1",
+                  "oculto": false
+                },
+                {
+                  "entrada": "5",
+                  "saidaEsperada": "1\n2\n3\n4\n5",
+                  "oculto": true
+                }
+              ]
+            },
+            {
+              "titulo": "Tabuada",
+              "dificuldade": "medio",
+              "enunciado": "Leia um número inteiro N e mostre a tabuada dele de 1 a 10 no formato:\n\nN x 1 = resultado\n\nExemplo para 2: a primeira linha é 2 x 1 = 2 e a última é 2 x 10 = 20.",
+              "casosTeste": [
+                {
+                  "entrada": "2",
+                  "saidaEsperada": "2 x 1 = 2\n2 x 2 = 4\n2 x 3 = 6\n2 x 4 = 8\n2 x 5 = 10\n2 x 6 = 12\n2 x 7 = 14\n2 x 8 = 16\n2 x 9 = 18\n2 x 10 = 20",
+                  "oculto": false
+                },
+                {
+                  "entrada": "7",
+                  "saidaEsperada": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70",
+                  "oculto": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "chave": "m6",
+          "nome": "Acumuladores",
+          "preRequisitos": [
+            "m5"
+          ],
+          "exercicios": [
+            {
+              "titulo": "Soma de 1 até N",
+              "dificuldade": "medio",
+              "enunciado": "Leia um número inteiro N e mostre a soma de todos os números de 1 até N.",
+              "casosTeste": [
+                {
+                  "entrada": "5",
+                  "saidaEsperada": "15",
+                  "oculto": false
+                },
+                {
+                  "entrada": "1",
+                  "saidaEsperada": "1",
+                  "oculto": false
+                },
+                {
+                  "entrada": "100",
+                  "saidaEsperada": "5050",
+                  "oculto": true
+                }
+              ]
+            },
+            {
+              "titulo": "Fatorial",
+              "dificuldade": "medio",
+              "enunciado": "Leia um número inteiro N (0 ou maior) e mostre o fatorial dele. O fatorial de 4 é 4 x 3 x 2 x 1 = 24, e o fatorial de 0 é 1.",
+              "casosTeste": [
+                {
+                  "entrada": "4",
+                  "saidaEsperada": "24",
+                  "oculto": false
+                },
+                {
+                  "entrada": "0",
+                  "saidaEsperada": "1",
+                  "oculto": false
+                },
+                {
+                  "entrada": "6",
+                  "saidaEsperada": "720",
+                  "oculto": true
+                }
+              ]
+            },
+            {
+              "titulo": "Quantos são pares",
+              "dificuldade": "dificil",
+              "enunciado": "Leia números inteiros, um por linha, até aparecer o número 0. Mostre quantos dos números lidos (sem contar o 0) são pares.",
+              "casosTeste": [
+                {
+                  "entrada": "2\n3\n4\n0",
+                  "saidaEsperada": "2",
+                  "oculto": false
+                },
+                {
+                  "entrada": "1\n3\n0",
+                  "saidaEsperada": "0",
+                  "oculto": false
+                },
+                {
+                  "entrada": "0",
+                  "saidaEsperada": "0",
+                  "oculto": true
+                },
+                {
+                  "entrada": "10\n-2\n7\n8\n0",
+                  "saidaEsperada": "3",
+                  "oculto": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
